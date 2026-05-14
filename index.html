@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="介護施設向けに特定技能外国人材の紹介から定着支援まで一気通貫でサポートするLPです。">
+  <title>AYA | 介護施設向け 特定技能外国人材の紹介・支援</title>
+  <style>
+    :root {
+      --navy: #0f2742;
+      --navy-2: #173b61;
+      --blue: #2563eb;
+      --sky: #eaf3ff;
+      --gold: #f59e0b;
+      --white: #ffffff;
+      --gray-50: #f8fafc;
+      --gray-100: #eef2f7;
+      --gray-200: #dde5ef;
+      --gray-500: #64748b;
+      --gray-700: #334155;
+      --shadow: 0 24px 70px rgba(15, 39, 66, .16);
+      --radius: 22px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--gray-700);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.75;
+      background: var(--white);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { max-width: 100%; height: auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, .92);
+      border-bottom: 1px solid rgba(221, 229, 239, .9);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: .04em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(15, 39, 66, .24);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .tel {
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      color: var(--white);
+      background: linear-gradient(135deg, var(--blue), var(--navy-2));
+      box-shadow: 0 16px 32px rgba(37, 99, 235, .28);
+    }
+
+    .btn-secondary {
+      color: var(--navy);
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      box-shadow: 0 12px 28px rgba(15, 39, 66, .08);
+    }
+
+    .btn-accent {
+      color: var(--navy);
+      background: var(--gold);
+      box-shadow: 0 16px 36px rgba(245, 158, 11, .32);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(37, 99, 235, .18), transparent 28%),
+        linear-gradient(135deg, #f8fbff 0%, #eef5fb 50%, #ffffff 100%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(15, 39, 66, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 39, 66, .05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.6), transparent 75%);
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 86px 24px 72px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 8px 14px;
+      color: var(--navy);
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 8px 22px rgba(15, 39, 66, .06);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background: #22c55e;
+      border-radius: 999px;
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, .14);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 24px;
+      color: var(--navy);
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.18;
+      letter-spacing: -.04em;
+    }
+
+    .lead {
+      margin-bottom: 28px;
+      color: #475569;
+      font-size: clamp(16px, 2vw, 20px);
+    }
+
+    .hero-ctas, .section-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 640px;
+    }
+
+    .trust-item {
+      padding: 16px;
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 28px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -34px;
+      bottom: -34px;
+      width: 150px;
+      height: 150px;
+      background: var(--sky);
+      border-radius: 999px;
+      z-index: -1;
+    }
+
+    .dashboard-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .status-badge {
+      padding: 6px 10px;
+      color: #166534;
+      background: #dcfce7;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .support-list {
+      display: grid;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .support-list li {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: 16px;
+    }
+
+    .check {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--navy-2);
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    .metric-panel {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .metric {
+      padding: 18px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      border-radius: 18px;
+      color: var(--white);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1.1;
+    }
+
+    section { padding: 82px 24px; }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.25;
+      letter-spacing: -.03em;
+    }
+
+    .section-heading p { color: var(--gray-500); }
+
+    .problems { background: var(--white); }
+
+    .problem-grid, .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      padding: 28px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      box-shadow: 0 16px 38px rgba(15, 39, 66, .07);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: var(--navy);
+      font-size: 20px;
+      line-height: 1.45;
+    }
+
+    .icon {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      color: var(--navy);
+      background: var(--sky);
+      border-radius: 16px;
+      font-size: 24px;
+    }
+
+    .solution {
+      background: linear-gradient(180deg, var(--gray-50), var(--white));
+    }
+
+    .feature-card {
+      min-height: 100%;
+      border-top: 4px solid var(--navy-2);
+    }
+
+    .flow {
+      background: var(--navy);
+      color: rgba(255, 255, 255, .82);
+    }
+
+    .flow h2, .flow h3 { color: var(--white); }
+
+    .flow .section-heading p { color: rgba(255, 255, 255, .68); }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      counter-reset: flow;
+    }
+
+    .flow-step {
+      position: relative;
+      padding: 26px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: var(--radius);
+    }
+
+    .flow-step::before {
+      counter-increment: flow;
+      content: "0" counter(flow);
+      display: inline-flex;
+      margin-bottom: 16px;
+      color: #bfdbfe;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: .12em;
+    }
+
+    .cta-section {
+      background:
+        radial-gradient(circle at 14% 20%, rgba(37, 99, 235, .18), transparent 24%),
+        linear-gradient(135deg, #f8fbff, #eef5fb);
+    }
+
+    .cta-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+      padding: 42px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      color: var(--navy);
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.28;
+    }
+
+    .contact-note {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-top: 14px;
+      color: var(--gray-500);
+      font-size: 14px;
+    }
+
+    .site-footer {
+      padding: 34px 24px;
+      color: rgba(255,255,255,.72);
+      background: #081827;
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .fixed-cta {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid var(--gray-200);
+      border-radius: 999px;
+      box-shadow: 0 16px 44px rgba(15, 39, 66, .18);
+      backdrop-filter: blur(12px);
+    }
+
+    .fixed-cta .btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner, .cta-box { grid-template-columns: 1fr; }
+      .problem-grid, .feature-grid { grid-template-columns: 1fr 1fr; }
+      .flow-grid { grid-template-columns: 1fr 1fr; }
+      .header-actions .tel { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { padding: 12px 16px; }
+      .brand span:last-child { display: none; }
+      .header-actions .btn-secondary { display: none; }
+      .hero-inner { padding: 58px 18px 52px; gap: 30px; }
+      .hero-ctas .btn, .section-ctas .btn { width: 100%; }
+      .trust-row, .metric-panel, .problem-grid, .feature-grid, .flow-grid { grid-template-columns: 1fr; }
+      section { padding: 62px 18px; }
+      .card, .hero-card, .cta-box { padding: 24px; border-radius: 22px; }
+      .fixed-cta {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        border-radius: 22px;
+      }
+      .fixed-cta .btn { flex: 1; padding: 10px 12px; }
+      .site-footer { padding-bottom: 92px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" aria-label="サイトヘッダー">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="AYA トップへ">
+        <span class="brand-mark">AYA</span>
+        <span>介護外国人材サポート</span>
+      </a>
+      <nav class="header-actions" aria-label="問い合わせ導線">
+        <a class="tel" href="tel:0000000000">お電話でのご相談</a>
+        <a class="btn btn-secondary" href="#contact">資料請求する</a>
+        <a class="btn btn-primary" href="#contact">無料相談する</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="ファーストビュー">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">介護施設向け 特定技能外国人材サービス</p>
+          <h1>介護人材不足を、<br>信頼できる外国人材の紹介・支援で解決へ。</h1>
+          <p class="lead">AYAは、特定技能「介護」の外国人材紹介から入職前後の生活・定着支援まで一気通貫で伴走。施設運営に必要な人材確保を、安心して相談できる体制で支えます。</p>
+          <div class="hero-ctas" aria-label="主な問い合わせボタン">
+            <a class="btn btn-accent" href="#contact">無料相談する</a>
+            <a class="btn btn-secondary" href="#contact">資料請求する</a>
+          </div>
+          <div class="trust-row" aria-label="安心材料">
+            <div class="trust-item">介護施設の採用課題に特化</div>
+            <div class="trust-item">紹介から定着まで支援</div>
+            <div class="trust-item">面談・書類対応も伴走</div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="サービス概要カード">
+          <div class="dashboard-title">
+            <span>採用・受入れ支援メニュー</span>
+            <span class="status-badge">相談受付中</span>
+          </div>
+          <ul class="support-list">
+            <li><span class="check">✓</span><span><strong>人材紹介</strong><br>介護現場で働く意欲のある特定技能外国人材をご提案</span></li>
+            <li><span class="check">✓</span><span><strong>受入れ準備</strong><br>面接調整、在留資格・雇用開始までの手続きを整理</span></li>
+            <li><span class="check">✓</span><span><strong>定着支援</strong><br>入職後の生活面・コミュニケーション面を継続フォロー</span></li>
+          </ul>
+          <div class="metric-panel" aria-label="サービスの特徴">
+            <div class="metric"><strong>3領域</strong>採用・手続き・定着</div>
+            <div class="metric"><strong>伴走型</strong>施設担当者の負担軽減</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="problems" aria-labelledby="problems-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="problems-title">こんな採用課題はありませんか？</h2>
+          <p>人材不足が長期化する介護施設ほど、採用だけでなく受入れ後の定着まで見据えた支援体制が重要です。</p>
+        </div>
+        <div class="problem-grid">
+          <article class="card">
+            <div class="icon">人</div>
+            <h3>応募が集まらず、現場の負担が増えている</h3>
+            <p>慢性的な人員不足で、既存スタッフのシフト調整や残業が増えやすくなります。</p>
+          </article>
+          <article class="card">
+            <div class="icon">書</div>
+            <h3>外国人材の受入れ手続きが分からない</h3>
+            <p>在留資格、雇用条件、生活支援など、施設側で確認すべき事項が多く不安になりがちです。</p>
+          </article>
+          <article class="card">
+            <div class="icon">心</div>
+            <h3>採用後に定着するか心配</h3>
+            <p>言語や生活環境の違いを踏まえたフォローがないと、早期離職のリスクが高まります。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="solution" aria-labelledby="solution-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="solution-title">AYAが紹介から支援まで、施設に寄り添って伴走します。</h2>
+          <p>介護施設の経営者・施設長・事務長が安心して判断できるよう、採用計画から入職後フォローまで見える化します。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card feature-card">
+            <h3>介護分野に合う人材をご提案</h3>
+            <p>特定技能「介護」で就労を希望する外国人材の経験・日本語力・勤務条件を確認し、施設の採用要件に合わせて紹介します。</p>
+          </article>
+          <article class="card feature-card">
+            <h3>受入れ前の不安を整理</h3>
+            <p>面接、書類、住居、入職準備など、施設担当者が迷いやすい項目を整理し、スムーズな受入れを支援します。</p>
+          </article>
+          <article class="card feature-card">
+            <h3>入職後の定着までフォロー</h3>
+            <p>就業開始後も生活面・職場コミュニケーション面を確認し、施設と人材の双方が安心して働ける状態を目指します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="flow" aria-labelledby="flow-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="flow-title">ご相談から受入れまでの流れ</h2>
+          <p>初めて特定技能外国人材を検討する施設でも、必要なステップを分かりやすくご案内します。</p>
+        </div>
+        <div class="flow-grid">
+          <article class="flow-step">
+            <h3>無料相談</h3>
+            <p>採用人数、夜勤有無、時期、施設の課題をヒアリングします。</p>
+          </article>
+          <article class="flow-step">
+            <h3>人材提案</h3>
+            <p>条件に合う候補者をご紹介し、面接設定まで支援します。</p>
+          </article>
+          <article class="flow-step">
+            <h3>受入れ準備</h3>
+            <p>雇用開始に向けた準備事項とスケジュールを整理します。</p>
+          </article>
+          <article class="flow-step">
+            <h3>定着支援</h3>
+            <p>入職後も施設・人材双方の不安を軽減するため継続フォローします。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="cta-section" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <p class="eyebrow">まずは情報収集だけでも歓迎です</p>
+            <h2 id="contact-title">介護人材不足のお悩みを、特定技能外国人材の活用で一緒に解決しませんか。</h2>
+            <p>採用可能な職種・人数、受入れの進め方、費用感など、施設の状況に合わせてご案内します。</p>
+            <div class="contact-note">
+              <span>オンライン相談対応</span>
+              <span>資料だけのご請求も可能</span>
+              <span>施設規模に合わせてご提案</span>
+            </div>
+          </div>
+          <div class="section-ctas">
+            <a class="btn btn-accent" href="mailto:info@example.com?subject=無料相談の問い合わせ">無料相談する</a>
+            <a class="btn btn-primary" href="mailto:info@example.com?subject=資料請求の問い合わせ">資料請求する</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="fixed-cta" aria-label="固定問い合わせボタン">
+    <a class="btn btn-accent" href="#contact">無料相談</a>
+    <a class="btn btn-primary" href="#contact">資料請求</a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <strong>AYA 介護外国人材サポート</strong>
+      <span>© AYA. All rights reserved.</span>
+    </div>
+  </footer>
+</body>
+</html>
